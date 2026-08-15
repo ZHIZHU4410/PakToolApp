@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/tabRow"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tabConvert"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="密钥转换"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tabInfo"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="查看信息"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tabIntro"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="介绍"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ======================= 密钥转换 ======================= -->
+        <ScrollView
+            android:id="@+id/viewConvert"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="① 选择要转换的旧 mod PAK (如 3.5.2.pak)"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnConvIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="选择旧 mod PAK" />
+
+                <TextView
+                    android:id="@+id/tvConvIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="(未选择)"
+                    android:textColor="#666666" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="② 新密钥来源"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/rgKeySource"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <RadioButton
+                        android:id="@+id/rbAuto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="自动: 从游戏 res.pak 提取密钥 (推荐)" />
+
+                    <RadioButton
+                        android:id="@+id/rbManual"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="手动输入 64 位密钥" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/btnConvGame"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="选择游戏 res.pak (3.5.14)" />
+
+                <TextView
+                    android:id="@+id/tvConvGame"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="(未选择)"
+                    android:textColor="#666666" />
+
+                <EditText
+                    android:id="@+id/etConvKey"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="64 位十六进制密钥 (可整行粘贴, 自动识别)"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="③ 输出文件"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnConvOut"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="选择输出位置" />
+
+                <TextView
+                    android:id="@+id/tvConvOut"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="(未选择)"
+                    android:textColor="#666666" />
+
+                <Button
+                    android:id="@+id/btnConvGo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="开始转换" />
+
+                <TextView
+                    android:id="@+id/tvLogConv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:minHeight="160dp"
+                    android:paddingTop="8dp"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ======================= 查看信息 ======================= -->
+        <ScrollView
+            android:id="@+id/viewInfo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <Button
+                    android:id="@+id/btnInfoIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="选择 PAK 文件" />
+
+                <TextView
+                    android:id="@+id/tvInfoIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="(未选择)"
+                    android:textColor="#666666" />
+
+                <Button
+                    android:id="@+id/btnInfoGo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="读取信息" />
+
+                <TextView
+                    android:id="@+id/tvInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:paddingTop="8dp"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ======================= 介绍 ======================= -->
+        <ScrollView
+            android:id="@+id/viewIntro"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="PAK密钥转换工具"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="1. 目前仅支持 3.5 以上的游戏版本；可以旧版本升级新版本，PC 改 PE（手机版）。"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="2. 教程"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnIntroTutorial"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="点击观看 B站教程视频" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="3. 问题反馈"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnIntroQQ"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="QQ：744122858 (点击复制)" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="4. 关注布洛芬喵"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvIntroFollow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="抖音：布洛芬4410\nB站：布洛芬XXS"
+                    android:textIsSelectable="true"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="版本：1.1\n支持 Android 8.0+，全程离线，无需任何权限。"
+                    android:textColor="#999999"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+</LinearLayout>

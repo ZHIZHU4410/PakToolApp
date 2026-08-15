@@ -1,0 +1,7 @@
+com.modtool.pak.app-pngs-0 D:\MODSWXB\ModTool\PakToolApp\app\build\generated\res\pngs\debug
+com.modtool.pak.app-resValues-1 D:\MODSWXB\ModTool\PakToolApp\app\build\generated\res\resValues\debug
+com.modtool.pak.app-packageDebugResources-2 D:\MODSWXB\ModTool\PakToolApp\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.modtool.pak.app-packageDebugResources-3 D:\MODSWXB\ModTool\PakToolApp\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.modtool.pak.app-merged_res-4 D:\MODSWXB\ModTool\PakToolApp\app\build\intermediates\merged_res\debug
+com.modtool.pak.app-debug-5 D:\MODSWXB\ModTool\PakToolApp\app\src\debug\res
+com.modtool.pak.app-main-6 D:\MODSWXB\ModTool\PakToolApp\app\src\main\res

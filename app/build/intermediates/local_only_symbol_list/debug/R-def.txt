@@ -1,0 +1,33 @@
+R_DEF: Internal format may change without notice
+local
+color ic_launcher_background
+drawable ic_launcher_foreground
+id btnConvGame
+id btnConvGo
+id btnConvIn
+id btnConvOut
+id btnInfoGo
+id btnInfoIn
+id btnIntroQQ
+id btnIntroTutorial
+id etConvKey
+id rbAuto
+id rbManual
+id rgKeySource
+id tabConvert
+id tabInfo
+id tabIntro
+id tabRow
+id tvConvGame
+id tvConvIn
+id tvConvOut
+id tvInfo
+id tvInfoIn
+id tvIntroFollow
+id tvLogConv
+id viewConvert
+id viewInfo
+id viewIntro
+layout activity_main
+mipmap ic_launcher
+string app_name
